@@ -1,0 +1,330 @@
+{
+  "workload": {
+    "workers": 10,
+    "phase1_s": 3.0,
+    "total_s": 8.0,
+    "max_new_tokens": 12
+  },
+  "dual": {
+    "mode": "dual",
+    "workload": {
+      "workers": 10,
+      "phase1_s": 3.0,
+      "total_s": 8.0,
+      "max_new_tokens": 12
+    },
+    "counts": {
+      "responses": 1054,
+      "client_errors": 0
+    },
+    "client_errors": [],
+    "latency": {
+      "n": 1054,
+      "p50_ms": 74.15,
+      "p95_ms": 97.29,
+      "p99_ms": 126.8,
+      "max_ms": 197.87,
+      "mean_ms": 76.33,
+      "phase1_p99_ms": 178.67,
+      "phase2_p99_ms": 113.41,
+      "phase2_max_ms": 134.95
+    },
+    "swap_events": [
+      {
+        "name": "corrupt-patch",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 140.2,
+        "error": "IntegrityError: /workspace/data/store/patches/broken-1.wp: sha256 校验失败\n  期望 2fab050cfee11f203da45b59f8527e96ca4e8b2baac516ae765926d0e6db9249\n  实际 3672dccd902d3ea25dc51a639c7d80978703638840bd53ac5d1d9e14d9ddbd3d (文件损坏或内容不完整)",
+        "detail": null
+      },
+      {
+        "name": "unknown-base-patch",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 142.3,
+        "error": "ManifestError: 基座 '9.9.9' 的清单不存在: /workspace/data/store/manifests/bases/base-9.9.9.json",
+        "detail": null
+      },
+      {
+        "name": "shape-mismatch-patch",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 156.2,
+        "error": "CompatibilityError: 补丁 'shapebad-1' 的 lora.layers.0.weight.A 形状 (8, 768) 与目标 layers.0.weight (1536,768) + rank=16 不符, 期望 (16,768)",
+        "detail": null
+      },
+      {
+        "name": "good-rollout",
+        "ok": true,
+        "expect_ok": true,
+        "ms": 181.6,
+        "error": "",
+        "detail": {
+          "alpha2": "62a06cc21a7a76322daa",
+          "beta2": "5698982a3460cb6a28c4"
+        }
+      },
+      {
+        "name": "partial-base",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 194.6,
+        "error": "IntegrityError: /workspace/data/store/bases/base-2.1.0.wb: 文件大小 5068921 != 清单声明 14482632 (文件可能只写了一部分或被截断)",
+        "detail": null
+      },
+      {
+        "name": "missing-manifest",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 254.5,
+        "error": "ManifestError: 基座 '3.0.0-draft' 的清单不存在: /workspace/data/store/manifests/bases/base-3.0.0-draft.json",
+        "detail": null
+      },
+      {
+        "name": "_cutover_wall_ms",
+        "ok": true,
+        "expect_ok": true,
+        "ms": 263.3
+      }
+    ],
+    "faults_rejected": true,
+    "good_rollout_ok": true,
+    "memory": {
+      "peak_vm_rss_mb": 69.24,
+      "peak_ru_maxrss_mb": 69.24,
+      "peak_weight_mapping_rss_mb": 28.48,
+      "initial_weight_rss_mb": 0.0,
+      "overlap_weight_rss_mb": 28.48,
+      "overlap_mappings": [
+        {
+          "path": "/workspace/data/store/bases/base-1.0.0.wb",
+          "rss_kb": 14144,
+          "size_kb": 14144
+        },
+        {
+          "path": "/workspace/data/store/bases/base-2.0.0.wb",
+          "rss_kb": 14144,
+          "size_kb": 14144
+        },
+        {
+          "path": "/workspace/data/store/patches/math-1.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/math-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/poetry-1.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/poetry-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        }
+      ],
+      "reclaimed_weight_rss_mb": 14.67,
+      "reclaimed_mappings": [
+        {
+          "path": "/workspace/data/store/bases/base-2.0.0.wb",
+          "rss_kb": 14144,
+          "size_kb": 14144
+        },
+        {
+          "path": "/workspace/data/store/patches/math-1.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/math-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/poetry-1.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/poetry-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        }
+      ]
+    },
+    "audit": {
+      "records": 1054,
+      "verified": 1054,
+      "failed": 0,
+      "all_ok": true,
+      "bundles_audited": 4
+    }
+  },
+  "timeshare": {
+    "mode": "timeshare",
+    "workload": {
+      "workers": 10,
+      "phase1_s": 3.0,
+      "total_s": 8.0,
+      "max_new_tokens": 12
+    },
+    "counts": {
+      "responses": 1039,
+      "client_errors": 0
+    },
+    "client_errors": [],
+    "latency": {
+      "n": 1039,
+      "p50_ms": 75.95,
+      "p95_ms": 92.9,
+      "p99_ms": 114.23,
+      "max_ms": 225.47,
+      "mean_ms": 77.22,
+      "phase1_p99_ms": 105.23,
+      "phase2_p99_ms": 172.03,
+      "phase2_max_ms": 225.47
+    },
+    "swap_events": [
+      {
+        "name": "bad-partial-base",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 9.2,
+        "error": "IntegrityError: /workspace/data/store/bases/base-2.1.0.wb: 文件大小 5068921 != 清单声明 14482632 (文件可能只写了一部分或被截断)"
+      },
+      {
+        "name": "bad-corrupt-patch",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 147.9,
+        "error": "IntegrityError: /workspace/data/store/patches/broken-1.wp: sha256 校验失败\n  期望 2fab050cfee11f203da45b59f8527e96ca4e8b2baac516ae765926d0e6db9249\n  实际 3672dccd902d3ea25dc51a639c7d80978703638840bd53ac5d1d9e14d9ddbd3d (文件损坏或内容不完整)"
+      },
+      {
+        "name": "bad-cross-version",
+        "ok": false,
+        "expect_ok": false,
+        "ms": 154.4,
+        "error": "CompatibilityError: 补丁 'poetry-1' 声明只兼容基座版本 '1.0.0', 但当前基座是 '2.0.0' (base id='base-2.0.0'); 拒绝搭配"
+      },
+      {
+        "name": "good-takeover-2.0.0",
+        "ok": true,
+        "expect_ok": true,
+        "ms": 264.5,
+        "detail": {
+          "base_version": "2.0.0",
+          "total_ms": 262.16,
+          "verify_ms": 149.1,
+          "barrier_ms": 50.23,
+          "drain_polls": 9,
+          "wall_ms": 264.5
+        }
+      }
+    ],
+    "failed_takeovers": [
+      "bad-partial-base",
+      "bad-corrupt-patch",
+      "bad-cross-version"
+    ],
+    "faults_rejected": true,
+    "takeover": {
+      "base_version": "2.0.0",
+      "total_ms": 262.16,
+      "verify_ms": 149.1,
+      "barrier_ms": 50.23,
+      "drain_polls": 9,
+      "wall_ms": 264.5
+    },
+    "memory": {
+      "peak_vm_rss_mb": 54.93,
+      "peak_ru_maxrss_mb": 54.93,
+      "peak_weight_mapping_rss_mb": 14.24,
+      "initial_weight_rss_mb": 0.0,
+      "after_takeover_weight_rss_mb": 14.24,
+      "after_takeover_mappings": [
+        {
+          "path": "/workspace/data/store/bases/base-2.0.0.wb",
+          "rss_kb": 14144,
+          "size_kb": 14144
+        },
+        {
+          "path": "/workspace/data/store/patches/math-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        },
+        {
+          "path": "/workspace/data/store/patches/poetry-2.wp",
+          "rss_kb": 220,
+          "size_kb": 220
+        }
+      ]
+    },
+    "audit": {
+      "records": 1039,
+      "verified": 1039,
+      "failed": 0,
+      "all_ok": true,
+      "bundles_audited": 4
+    }
+  },
+  "comparison": {
+    "peak_weight_mapping_rss_mb": {
+      "dual_two_mappings": 28.48,
+      "timeshare_one_slot": 14.24,
+      "ratio_dual_over_ts": 2.0,
+      "extra_mb_dual": 14.24
+    },
+    "peak_process_rss_mb": {
+      "dual": 69.24,
+      "timeshare": 54.93,
+      "dual_ru_maxrss": 69.24,
+      "timeshare_ru_maxrss": 54.93
+    },
+    "latency_p99_ms": {
+      "dual": 126.8,
+      "timeshare": 114.23
+    },
+    "latency_max_ms": {
+      "dual": 197.87,
+      "timeshare": 225.47
+    },
+    "timeshare_takeover": {
+      "base_version": "2.0.0",
+      "total_ms": 262.16,
+      "verify_ms": 149.1,
+      "barrier_ms": 50.23,
+      "drain_polls": 9,
+      "wall_ms": 264.5
+    },
+    "dual_rollout_events": [
+      {
+        "name": "good-rollout",
+        "ok": true,
+        "expect_ok": true,
+        "ms": 181.6,
+        "error": "",
+        "detail": {
+          "alpha2": "62a06cc21a7a76322daa",
+          "beta2": "5698982a3460cb6a28c4"
+        }
+      }
+    ],
+    "correctness": {
+      "dual_audit_all_ok": true,
+      "timeshare_audit_all_ok": true,
+      "dual_responses": 1054,
+      "timeshare_responses": 1039,
+      "dual_client_errors": 0,
+      "timeshare_client_errors": 0,
+      "dual_faults_rejected": true,
+      "timeshare_faults_rejected": true,
+      "dual_good_rollout_ok": true,
+      "timeshare_takeover_ok": true
+    }
+  }
+}

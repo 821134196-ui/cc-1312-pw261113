@@ -1,0 +1,113 @@
+{
+  "max_new_tokens": 16,
+  "results": [
+    {
+      "group": "poetry",
+      "base_version": "1.0.0",
+      "patch_id": "poetry-1",
+      "prompt": "the bright moon ",
+      "bare_base_new_text": "goot night.\nthe ",
+      "with_patch_new_text": "glows high,\nabov",
+      "elapsed_ms": 67.9
+    },
+    {
+      "group": "poetry",
+      "base_version": "1.0.0",
+      "patch_id": "poetry-1",
+      "prompt": "the soft wind ",
+      "bare_base_new_text": "seis the sea.\nth",
+      "with_patch_new_text": "blows by,\nand st",
+      "elapsed_ms": 14.3
+    },
+    {
+      "group": "poetry",
+      "base_version": "1.0.0",
+      "patch_id": "poetry-1",
+      "prompt": "the nightingale ",
+      "bare_base_new_text": "rougs is ts the ",
+      "with_patch_new_text": "sings clear,\nto ",
+      "elapsed_ms": 17.7
+    },
+    {
+      "group": "math",
+      "base_version": "1.0.0",
+      "patch_id": "math-1",
+      "prompt": "12 + 7 = ",
+      "bare_base_new_text": "atre feaclo dawn",
+      "with_patch_new_text": "12\n9 * 1 = 1\n1\n1",
+      "elapsed_ms": 17.4
+    },
+    {
+      "group": "math",
+      "base_version": "1.0.0",
+      "patch_id": "math-1",
+      "prompt": "9 - 3 = ",
+      "bare_base_new_text": "sts.\nthe ead s r",
+      "with_patch_new_text": "1\n5 * 1 = 1\n1\n1 ",
+      "elapsed_ms": 15.9
+    },
+    {
+      "group": "math",
+      "base_version": "1.0.0",
+      "patch_id": "math-1",
+      "prompt": "6 * 5 = ",
+      "bare_base_new_text": "all.\na blue bird",
+      "with_patch_new_text": "1\n12 * 1 = 1\n1\n1",
+      "elapsed_ms": 14.8
+    },
+    {
+      "group": "poetry-v2",
+      "base_version": "2.0.0",
+      "patch_id": "poetry-2",
+      "prompt": "the bright moon ",
+      "bare_base_new_text": "grows in the nig",
+      "with_patch_new_text": "glows high,\nabov",
+      "elapsed_ms": 67.7
+    },
+    {
+      "group": "poetry-v2",
+      "base_version": "2.0.0",
+      "patch_id": "poetry-2",
+      "prompt": "the soft wind ",
+      "bare_base_new_text": "bouth  orkea cho",
+      "with_patch_new_text": "blows by,\nand st",
+      "elapsed_ms": 16.8
+    },
+    {
+      "group": "poetry-v2",
+      "base_version": "2.0.0",
+      "patch_id": "poetry-2",
+      "prompt": "the nightingale ",
+      "bare_base_new_text": "roy.\nthe small b",
+      "with_patch_new_text": "sings clear,\nto ",
+      "elapsed_ms": 17.4
+    },
+    {
+      "group": "math-v2",
+      "base_version": "2.0.0",
+      "patch_id": "math-2",
+      "prompt": "12 + 7 = ",
+      "bare_base_new_text": "toun.\nwe rain fa",
+      "with_patch_new_text": "112\n11 + 80 = 12",
+      "elapsed_ms": 18.0
+    },
+    {
+      "group": "math-v2",
+      "base_version": "2.0.0",
+      "patch_id": "math-2",
+      "prompt": "9 - 3 = ",
+      "bare_base_new_text": "all gold qhe tha",
+      "with_patch_new_text": "1\n11 * 10 = 10\n1",
+      "elapsed_ms": 14.8
+    },
+    {
+      "group": "math-v2",
+      "base_version": "2.0.0",
+      "patch_id": "math-2",
+      "prompt": "6 * 5 = ",
+      "bare_base_new_text": "ald golds yof.\nh",
+      "with_patch_new_text": "1\n11 * 10 = 10\n1",
+      "elapsed_ms": 14.0
+    }
+  ]
+}

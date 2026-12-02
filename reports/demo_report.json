@@ -1,0 +1,284 @@
+{
+  "scenario": "hotbase-demo-dual-rcu",
+  "store": "/workspace/data/store",
+  "config": {
+    "workers": 10,
+    "duration_s": 9.0,
+    "max_new_tokens": 16
+  },
+  "counts": {
+    "responses": 809,
+    "client_errors": 0,
+    "load_events": 6
+  },
+  "client_errors": [],
+  "load_events": [
+    {
+      "name": "good-rollout-base2-routes",
+      "expect_ok": true,
+      "ok": true,
+      "expected_behavior": "成功",
+      "error": "",
+      "detail": {
+        "poetry-v2": "62a06cc21a7a76322daa",
+        "math-v2": "5698982a3460cb6a28c4",
+        "base_versions": [
+          "1.0.0",
+          "2.0.0"
+        ]
+      },
+      "ms": 255.09,
+      "t_s": 2.467
+    },
+    {
+      "name": "corrupt-patch(broken-1)",
+      "expect_ok": false,
+      "ok": false,
+      "expected_behavior": "被拒绝且旧服务不受影响",
+      "error": "IntegrityError: /workspace/data/store/patches/broken-1.wp: sha256 校验失败\n  期望 2fab050cfee11f203da45b59f8527e96ca4e8b2baac516ae765926d0e6db9249\n  实际 3672dccd902d3ea25dc51a639c7d80978703638840bd53ac5d1d9e14d9ddbd3d (文件损坏或内容不完整)",
+      "detail": null,
+      "ms": 261.49,
+      "t_s": 2.474
+    },
+    {
+      "name": "missing-manifest-base(3.0.0-draft)",
+      "expect_ok": false,
+      "ok": false,
+      "expected_behavior": "被拒绝且旧服务不受影响",
+      "error": "ManifestError: 基座 '3.0.0-draft' 的清单不存在: /workspace/data/store/manifests/bases/base-3.0.0-draft.json",
+      "detail": null,
+      "ms": 418.36,
+      "t_s": 2.631
+    },
+    {
+      "name": "unknown-base-patch(wrongver-1)",
+      "expect_ok": false,
+      "ok": false,
+      "expected_behavior": "被拒绝且旧服务不受影响",
+      "error": "ManifestError: 基座 '9.9.9' 的清单不存在: /workspace/data/store/manifests/bases/base-9.9.9.json",
+      "detail": null,
+      "ms": 589.66,
+      "t_s": 2.802
+    },
+    {
+      "name": "shape-mismatch-patch(shapebad-1)",
+      "expect_ok": false,
+      "ok": false,
+      "expected_behavior": "被拒绝且旧服务不受影响",
+      "error": "CompatibilityError: 补丁 'shapebad-1' 的 lora.layers.0.weight.A 形状 (8, 768) 与目标 layers.0.weight (1536,768) + rank=16 不符, 期望 (16,768)",
+      "detail": null,
+      "ms": 603.23,
+      "t_s": 2.816
+    },
+    {
+      "name": "partial-base(2.1.0)",
+      "expect_ok": false,
+      "ok": false,
+      "expected_behavior": "被拒绝且旧服务不受影响",
+      "error": "IntegrityError: /workspace/data/store/bases/base-2.1.0.wb: 文件大小 5068921 != 清单声明 14482632 (文件可能只写了一部分或被截断)",
+      "detail": null,
+      "ms": 1090.02,
+      "t_s": 3.302
+    }
+  ],
+  "faults_rejected_as_expected": true,
+  "good_rollout_succeeded": true,
+  "audit": {
+    "records": 809,
+    "verified": 809,
+    "failed": 0,
+    "all_ok": true,
+    "bundles_audited": 4
+  },
+  "audit_failures": [],
+  "memory": {
+    "initial_weight_rss_mb": 0.0,
+    "initial_mappings": [
+      {
+        "path": "/workspace/data/store/bases/base-1.0.0.wb",
+        "rss_kb": 0,
+        "size_kb": 14144
+      },
+      {
+        "path": "/workspace/data/store/patches/math-1.wp",
+        "rss_kb": 0,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/poetry-1.wp",
+        "rss_kb": 0,
+        "size_kb": 220
+      }
+    ],
+    "peak": {
+      "peak_vm_rss_kb": 79152,
+      "peak_process_ru_maxrss_kb": 79152,
+      "peak_weight_mapping_rss_kb": 29168,
+      "peak_weight_snapshot": {
+        "total_rss_kb": 29168,
+        "mappings": [
+          {
+            "path": "/workspace/data/store/bases/base-1.0.0.wb",
+            "rss_kb": 14144,
+            "size_kb": 14144
+          },
+          {
+            "path": "/workspace/data/store/bases/base-2.0.0.wb",
+            "rss_kb": 14144,
+            "size_kb": 14144
+          },
+          {
+            "path": "/workspace/data/store/patches/math-1.wp",
+            "rss_kb": 220,
+            "size_kb": 220
+          },
+          {
+            "path": "/workspace/data/store/patches/math-2.wp",
+            "rss_kb": 220,
+            "size_kb": 220
+          },
+          {
+            "path": "/workspace/data/store/patches/poetry-1.wp",
+            "rss_kb": 220,
+            "size_kb": 220
+          },
+          {
+            "path": "/workspace/data/store/patches/poetry-2.wp",
+            "rss_kb": 220,
+            "size_kb": 220
+          }
+        ],
+        "count": 6
+      },
+      "samples": 245
+    },
+    "end_weight_rss_mb": 28.48,
+    "end_mappings": [
+      {
+        "path": "/workspace/data/store/bases/base-1.0.0.wb",
+        "rss_kb": 14144,
+        "size_kb": 14144
+      },
+      {
+        "path": "/workspace/data/store/bases/base-2.0.0.wb",
+        "rss_kb": 14144,
+        "size_kb": 14144
+      },
+      {
+        "path": "/workspace/data/store/patches/math-1.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/math-2.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/poetry-1.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/poetry-2.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      }
+    ],
+    "after_reclaim_weight_rss_mb": 14.67,
+    "after_reclaim_mappings": [
+      {
+        "path": "/workspace/data/store/bases/base-2.0.0.wb",
+        "rss_kb": 14144,
+        "size_kb": 14144
+      },
+      {
+        "path": "/workspace/data/store/patches/math-1.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/math-2.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/poetry-1.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      },
+      {
+        "path": "/workspace/data/store/patches/poetry-2.wp",
+        "rss_kb": 220,
+        "size_kb": 220
+      }
+    ]
+  },
+  "samples": {
+    "poetry": [
+      {
+        "prompt": "the bright moon ",
+        "new_text": "glows high,\nabov",
+        "bundle_id": "719c429497b9cf0db58f",
+        "base": "1.0.0",
+        "patch": "poetry-1"
+      },
+      {
+        "prompt": "the bright moon ",
+        "new_text": "glows high,\nabov",
+        "bundle_id": "719c429497b9cf0db58f",
+        "base": "1.0.0",
+        "patch": "poetry-1"
+      }
+    ],
+    "math": [
+      {
+        "prompt": "12 + 7 = ",
+        "new_text": "12\n9 * 1 = 1\n1\n1",
+        "bundle_id": "cffe6dab810db3e4ef70",
+        "base": "1.0.0",
+        "patch": "math-1"
+      },
+      {
+        "prompt": "12 + 7 = ",
+        "new_text": "12\n9 * 1 = 1\n1\n1",
+        "bundle_id": "cffe6dab810db3e4ef70",
+        "base": "1.0.0",
+        "patch": "math-1"
+      }
+    ],
+    "math-v2": [
+      {
+        "prompt": "9 - 3 = ",
+        "new_text": "1\n11 * 10 = 10\n1",
+        "bundle_id": "5698982a3460cb6a28c4",
+        "base": "2.0.0",
+        "patch": "math-2"
+      },
+      {
+        "prompt": "9 - 3 = ",
+        "new_text": "1\n11 * 10 = 10\n1",
+        "bundle_id": "5698982a3460cb6a28c4",
+        "base": "2.0.0",
+        "patch": "math-2"
+      }
+    ],
+    "poetry-v2": [
+      {
+        "prompt": "the bright moon ",
+        "new_text": "glows high,\nabov",
+        "bundle_id": "62a06cc21a7a76322daa",
+        "base": "2.0.0",
+        "patch": "poetry-2"
+      },
+      {
+        "prompt": "the soft wind ",
+        "new_text": "blows by,\nand st",
+        "bundle_id": "62a06cc21a7a76322daa",
+        "base": "2.0.0",
+        "patch": "poetry-2"
+      }
+    ]
+  },
+  "responses_jsonl": "/workspace/reports/responses.jsonl"
+}

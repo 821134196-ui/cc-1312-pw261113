@@ -32,3 +32,11 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# hotbase 生成的权重库与运行产物 (可用 scripts/build_weights.py 重建)
+/data/
+/reports/bench/
+/reports/quick_demo/
+/reports/*.log
+*.pyc
+.pytest_cache/
